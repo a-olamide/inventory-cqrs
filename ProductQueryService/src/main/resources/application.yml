@@ -1,0 +1,10 @@
+spring:
+  data.mongodb.uri: mongodb://localhost:27017/inventory-db
+  data.mongodb.database: inventory-db
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: shared.events.*
+        spring.json.use.type.headers: true
